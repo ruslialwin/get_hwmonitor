@@ -1,0 +1,4 @@
+mss==10.2.0
+pillow==12.3.0
+PyGetWindow==0.0.9
+PyRect==0.2.0
