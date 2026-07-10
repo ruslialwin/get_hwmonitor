@@ -99,16 +99,8 @@ import io
 # Lokasi file HWMonitor.exe
 HWMONITOR_PATH = r"C:\Program Files\CPUID\HWMonitor\HWMonitor.exe"
 
-# Folder penyimpanan screenshot
-output_folder = r"D:\\"
-
 waktu_sekarang = time.strftime("%Y-%m-%d_%H-%M-%S")
 nama_komputer = os.environ["COMPUTERNAME"]
-
-nama_file = os.path.join(
-    output_folder,
-    f"{nama_komputer}_hwmonitor_{waktu_sekarang}.png"
-)
 
 try:
     # Cari apakah HWMonitor sudah berjalan
@@ -158,7 +150,7 @@ try:
         height = hw_win.height
 
         # Screenshot menggunakan MSS
-        with mss.mss() as sct:
+        with mss.MSS() as sct:
             monitor = {
                 "left": left,
                 "top": top,
@@ -180,12 +172,14 @@ try:
         }
 
         data = {
-            "computer_name": nama_komputer,
-            "capture_time": waktu_sekarang
+            "device_id": nama_komputer,
+            "hostname": nama_komputer,
+            "source": "HWMonitor",
         }
 
         response = requests.post(
-            "https://api.domainanda.com/upload",
+            "https://datek.my.id/api/agent/screenshots",
+            headers={"Authorization": f"Bearer datek-agent-007"},
             files=files,
             data=data,
             timeout=30
@@ -194,9 +188,15 @@ try:
         if response.status_code == 200:
             print("Upload berhasil")
             print(response.text)
+            hw_win.close()
+        elif response.status_code == 201:
+            print("Screenshot berhasil disimpan")
+            print(response.text)
+            hw_win.close()
         else:
             print(f"Upload gagal: {response.status_code}")
             print(response.text)
+            hw_win.close()
 
 except Exception as e:
     print(f"Gagal mengambil screenshot: {e}")
