@@ -15,7 +15,7 @@ nama_komputer = os.environ["COMPUTERNAME"]
 
 try:
     # Cari apakah HWMonitor sudah berjalan
-    windows = gw.getWindowsWithTitle("CPUID HWMonitor")
+    windows = gw.getWindowsWithTitle("HWMonitor")
 
     # Jika belum ada, buka HWMonitor
     if not windows:
@@ -25,7 +25,7 @@ try:
         # Tunggu hingga aplikasi muncul
         for _ in range(15):
             time.sleep(1)
-            windows = gw.getWindowsWithTitle("CPUID HWMonitor")
+            windows = gw.getWindowsWithTitle("HWMonitor")
             if windows:
                 break
 
@@ -79,7 +79,7 @@ try:
                 f"{nama_komputer}_{waktu_sekarang}.png",
                 io.BytesIO(img_bytes),
                 "image/png"
-            )
+            ) 
         }
 
         data = {
@@ -110,4 +110,4 @@ try:
             hw_win.close()
 
 except Exception as e:
-    print(f"Gagal mengambil screenshot: {e}")
+    print(f"Gagal mengambil screenshot: {e}") 
